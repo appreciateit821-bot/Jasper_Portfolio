@@ -573,10 +573,12 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 
 .intro-paths strong { font-size:clamp(16px,2vw,22px); font-weight:500; }
 .intro-path-arrow { display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%;background:#080808;color:#fff;font-size:16px; }
-.ventures-intro.artist-intro { align-items: start; margin-bottom: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
-.art-section-intro { max-width: 40rem; font-size: 17px; line-height: 1.9; }
-.art-section-intro p { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
-.art-section-intro p + p { margin-top: 16px; }
+.ventures-intro.section-intro { align-items: start; margin-bottom: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.section-intro-copy { max-width: 40rem; justify-self: start; font-size: 17px; line-height: 1.9; }
+.section-intro-copy p,
+#brands .section-intro-copy p { margin: 0; font-size: inherit; line-height: inherit; word-break: keep-all; overflow-wrap: break-word; }
+.section-intro-copy p + p,
+#brands .section-intro-copy p + p { margin-top: 16px; }
 #work .essay-room { padding-bottom: clamp(24px, 4vw, 48px); }
 .artist-invitation { padding-bottom: clamp(36px, 6vw, 88px); }
 
@@ -604,7 +606,7 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 #next .together-meetup article { padding:clamp(22px,4vw,48px);border:0; }
 
 @media (max-width: 760px) {
-  .ventures-intro.artist-intro { grid-template-columns: minmax(0, 1fr); }
+  .ventures-intro.section-intro { grid-template-columns: minmax(0, 1fr); }
   .intro-invitation { grid-template-columns: minmax(0, 1fr); }
   .intro-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #next .together-paths { grid-template-columns: 1fr; gap: 0; }
