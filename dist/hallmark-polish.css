@@ -525,18 +525,18 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 
 .intro-invitation {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
   align-items: end;
   gap: clamp(24px, 5vw, 72px);
   margin-block-start: clamp(24px, 5vw, 64px);
   padding: clamp(24px, 5vw, 76px);
-  background: #222221;
-  color: #faf9f5;
+  background: #fff3c4;
+  color: #272216;
 }
 
 .intro-invitation h2 {
   margin: 0;
-  font-size: clamp(28px, 6vw, 76px);
+  font-size: clamp(28px, 5.5vw, 76px);
   font-weight: 600;
   letter-spacing: -.06em;
   line-height: 1.15;
@@ -551,7 +551,7 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
   overflow-wrap: anywhere;
 }
 
-.intro-invitation p[lang="en"] { font-size: 15px; color: #ccc9c2; word-break: normal; }
+.intro-invitation p[lang="en"] { font-size: 15px; color: #544728; word-break: normal; }
 
 .intro-paths {
   display: grid;
@@ -560,20 +560,84 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 }
 
 .intro-paths a {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   min-height: 56px;
-  padding: 8px 10px 8px clamp(14px, 2vw, 22px);
-  border: 1px solid #080808;
-  border-radius: 100px;
-  background: #fff;
+  padding: 9px clamp(10px, 1.4vw, 18px);
+  border: 1px solid #867647;
+  border-radius: 8px;
+  background: #fff8dc;
+  color: #272216;
+  text-decoration: none;
 }
 
-.intro-paths strong { font-size:clamp(16px,2vw,22px); font-weight:500; }
-.intro-path-arrow { display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%;background:#080808;color:#fff;font-size:16px; }
+.intro-paths a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #f3de96;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 400ms cubic-bezier(.22,1,.36,1);
+}
+
+.intro-paths a:is(:hover, :focus-visible, :active) {
+  border-color: #544728;
+}
+
+.intro-paths a:is(:hover, :focus-visible, :active)::before { transform: scaleX(1); }
+.intro-paths a:focus-visible { outline: 2px solid #413618; outline-offset: 4px; }
+.intro-paths a:active { transform: translateY(2px); }
+.intro-paths strong { font-size: clamp(16px, 2vw, 22px); font-weight: 600; }
+.intro-path-arrow {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #413618;
+  color: #fff8dc;
+  font-size: 16px;
+  transition: transform 320ms cubic-bezier(.22,1,.36,1);
+}
+.intro-paths a:is(:hover, :focus-visible, :active) .intro-path-arrow {
+  transform: translateY(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.motion-paused) .intro-invitation.is-visible .invitation-copy > *,
+  html:not(.motion-paused) .intro-invitation.is-visible .intro-paths a {
+    animation: invitation-enter 680ms cubic-bezier(.22,1,.36,1) backwards;
+  }
+
+  html:not(.motion-paused) .intro-invitation.is-visible .invitation-copy > :nth-child(2) { animation-delay: 80ms; }
+  html:not(.motion-paused) .intro-invitation.is-visible .invitation-copy > :nth-child(3) { animation-delay: 150ms; }
+  html:not(.motion-paused) .intro-invitation.is-visible .intro-paths a { animation-delay: 210ms; }
+  html:not(.motion-paused) .intro-invitation.is-visible .intro-paths a + a { animation-delay: 280ms; }
+
+  html:not(.motion-paused) .intro-invitation.is-visible .intro-paths a:focus { animation: none; }
+}
+
+@keyframes invitation-enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-invitation .intro-paths a::before,
+  .intro-invitation .intro-path-arrow { transition: none; }
+  .intro-invitation .intro-paths a:active,
+  .intro-invitation .intro-paths a:is(:hover, :focus-visible, :active) .intro-path-arrow { transform: none; }
+}
+
 .ventures-intro.section-intro { align-items: start; margin-bottom: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+#brands .section-intro .ventures-title { font-size: clamp(30px, 5.1vw, 72px); white-space: nowrap; }
 .section-intro-copy { max-width: 40rem; justify-self: start; font-size: 17px; line-height: 1.9; }
 .section-intro-copy p,
 #brands .section-intro-copy p { margin: 0; font-size: inherit; line-height: inherit; word-break: keep-all; overflow-wrap: break-word; }
@@ -607,6 +671,7 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 
 @media (max-width: 760px) {
   .ventures-intro.section-intro { grid-template-columns: minmax(0, 1fr); }
+  #brands .section-intro .ventures-title { font-size: clamp(38px, 11vw, 54px); }
   .intro-invitation { grid-template-columns: minmax(0, 1fr); }
   .intro-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #next .together-paths { grid-template-columns: 1fr; gap: 0; }
@@ -618,14 +683,14 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 }
 
 /* Flat utility controls keep a separate visual hierarchy. */
-:is(.intro-paths a,.medium-nav a,.rail-controls button,.dialog-head .close-button,
+:is(.medium-nav a,.rail-controls button,.dialog-head .close-button,
     .art-pagination button,.portrait-controls button,.reading-tools button,.reading-end button,.reading-back,
     .archive-filters button,.archive-views button,.career-detail summary,#art-zoom):not(:disabled) {
   border-radius: var(--utility-radius, 4px);
   box-shadow: none;
 }
 
-:is(.intro-paths a,.medium-nav a,.rail-controls button,.dialog-head .close-button,
+:is(.medium-nav a,.rail-controls button,.dialog-head .close-button,
     .art-pagination button,.portrait-controls button,.reading-tools button,.reading-end button,.reading-back,
     .archive-filters button,.archive-views button,.career-detail summary,#art-zoom):not(:disabled,[aria-pressed="true"]) {
   color: #171716;
@@ -633,7 +698,7 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
   border-color: #c5c2b9;
 }
 
-:is(.intro-paths a,.medium-nav a,.rail-controls button,.dialog-head .close-button,
+:is(.medium-nav a,.rail-controls button,.dialog-head .close-button,
     .art-pagination button,.portrait-controls button,.reading-tools button,.reading-end button,.reading-back,
     .archive-filters button,.archive-views button,.career-detail summary,#art-zoom):not(:disabled,[aria-pressed="true"]):active {
   background: #e7e4dd;
