@@ -524,21 +524,39 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 .venture-cover.has-logo img { object-fit: contain; }
 
 .intro-invitation {
-  grid-column: 1 / -1;
-  margin-top: 12px;
-  padding-top: 22px;
-  border-top: 1px solid #d2d2d2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+  align-items: end;
+  gap: clamp(24px, 5vw, 72px);
+  margin-block-start: clamp(24px, 5vw, 64px);
+  padding: clamp(24px, 5vw, 76px);
+  background: #222221;
+  color: #faf9f5;
 }
 
-.intro-invitation p { margin: 0; line-height: 1.7; }
-.intro-invitation p:first-child { font-size: clamp(20px, 3vw, 28px); font-weight: 500; }
-.intro-invitation p[lang="en"] { margin-top: 4px; font-size: 15px; color: #595959; }
+.intro-invitation h2 {
+  margin: 0;
+  font-size: clamp(28px, 6vw, 76px);
+  font-weight: 600;
+  letter-spacing: -.06em;
+  line-height: 1.15;
+  word-break: keep-all;
+}
+
+.intro-invitation p {
+  max-width: 36em;
+  margin: 14px 0 0;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.intro-invitation p[lang="en"] { font-size: 15px; color: #ccc9c2; word-break: normal; }
 
 .intro-paths {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 20px);
-  margin-top: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 }
 
 .intro-paths a {
@@ -559,7 +577,8 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 .art-section-intro { max-width: 40rem; font-size: 17px; line-height: 1.9; }
 .art-section-intro p { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
 .art-section-intro p + p { margin-top: 16px; }
-.artist-join { margin-top:24px; }
+#work .essay-room { padding-bottom: clamp(24px, 4vw, 48px); }
+.artist-invitation { padding-bottom: clamp(36px, 6vw, 88px); }
 
 #next { padding-bottom:0; }
 #next .expression-heading { margin-bottom:clamp(22px,4vw,48px); }
@@ -586,9 +605,14 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 
 @media (max-width: 760px) {
   .ventures-intro.artist-intro { grid-template-columns: minmax(0, 1fr); }
-  .intro-invitation { margin-top: 0; }
+  .intro-invitation { grid-template-columns: minmax(0, 1fr); }
+  .intro-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #next .together-paths { grid-template-columns: 1fr; gap: 0; }
   #next .together-paths article { border-bottom:0; }
+}
+
+@media (max-width: 380px) {
+  .intro-paths { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Flat utility controls keep a separate visual hierarchy. */
