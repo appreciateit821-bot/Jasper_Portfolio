@@ -717,3 +717,178 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
   :is(.connection-primary,#brands .venture-join,#venture-dialog .venture-partner,.next-action,#next .about-chapters [data-connect],.selected-connect,.art-collaborate,#connect-form .form-submit)::after{content:"+" / "";display:grid;place-items:center;border:1px solid currentColor}
   #connect-form .form-submit[data-state=pending]::after{content:""}
 }
+
+/* Cinema — desktop. Use the same measure for the cover, chapters and rails. */
+@media (min-width: 761px) {
+  :root {
+    --page-edge: max(var(--studio-gutter), (100% - 1440px) / 2);
+    --chapter-space: clamp(64px, 9svh, 108px);
+    --studio-space: var(--chapter-space);
+  }
+
+  .site-header.page-width { height: 72px; padding-inline: var(--page-edge); }
+  .site-header .chapter-nav { gap: clamp(24px, 3vw, 52px); font-size: 16px; }
+  .site-header .chapter-nav a { font-weight: 700; }
+  .opening { height: 126svh; min-height: 0; }
+  .opening-sticky { min-height: 0; }
+  .opening-name { bottom: calc(116px + var(--frame-inset, 0px)); }
+  .hero-selector {
+    right: calc(var(--page-edge) + var(--frame-inset, 0px));
+    bottom: calc(clamp(18px, 5svh, 56px) + var(--frame-inset, 0px));
+  }
+  .opening-name .name-mask { padding-bottom: .16em; margin-bottom: -.16em; }
+
+  .personal-introduction .introduction {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(28px, 5vw, 80px);
+    padding-block: var(--chapter-space);
+  }
+  .personal-introduction .introduction-story { max-width: none; padding-left: clamp(24px, 4vw, 68px); }
+  .intro-invitation {
+    grid-template-columns: minmax(0, 1fr) clamp(196px, 23vw, 310px);
+    padding: clamp(32px, 4vw, 64px);
+    gap: 4vw;
+  }
+  .intro-invitation h2 { font-size: clamp(36px, 4.9vw, 72px); }
+  #brands, #about, #next { padding-top: var(--chapter-space); }
+  #brands, #about { padding-bottom: var(--chapter-space); }
+  #brands .section-caption, #work .section-caption, #about .section-caption, #next .section-caption {
+    margin-bottom: clamp(32px, 5svh, 60px);
+  }
+  .ventures-intro.section-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: clamp(32px, 5vw, 80px);
+    margin-bottom: clamp(32px, 5svh, 64px);
+  }
+  #brands .section-intro .ventures-title, #work .section-intro .ventures-title {
+    font-size: clamp(36px, 5.3vw, 80px);
+    line-height: 1.18;
+    letter-spacing: -.055em;
+  }
+  .section-intro-copy { max-width: 42rem; }
+  .venture-grid .venture-open { padding-block: clamp(14px, 2svh, 22px); }
+  .venture-grid .venture-name {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+  .venture-grid .venture-name small { font-size: 16px; margin: 0; }
+
+  .career-records-heading .career-intro { max-width: none; font-size: clamp(20px, 2.2vw, 36px); color: var(--black); }
+  .career-journey { align-items: stretch; }
+  .career-journey:has(details[open]) { align-items: start; }
+  .career-journey article { display: flex; flex-direction: column; min-width: 0; }
+  .career-journey h4 { font-size: clamp(22px, 2.65vw, 36px); }
+  .career-journey p { max-width: none; }
+  .career-journey .career-detail { margin-top: auto; }
+  #next .about-chapters h3 { font-size: clamp(21px, 2.7vw, 32px); }
+}
+
+/* The stills are vertical. On wide monitors give the photograph its own
+   frame so that the wordmark never sits across a face or a painting. */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .site-header .chapter-nav { margin-left: 0; }
+  .opening-frame {
+    --cover-pad: calc(5svh + var(--frame-inset, 0px));
+    background: #101010;
+  }
+  .opening .editorial-slide {
+    inset: var(--cover-pad) var(--page-edge) auto auto;
+    width: calc(50% - var(--page-edge));
+    height: calc(100% - 2 * var(--cover-pad));
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+  .opening-shade { display: none; }
+  .opening-name {
+    left: calc(var(--page-edge) - .035em + var(--frame-inset, 0px));
+    right: auto;
+    top: calc(50% - 1.13em);
+    bottom: auto;
+    transform: translateY(calc(var(--name-y, 0px) * .25));
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .08em;
+    font-size: min(14vw, 22svh, 204px);
+    line-height: 1.03;
+  }
+  .hero-selector { left: calc(var(--page-edge) + var(--frame-inset, 0px)); right: auto; }
+}
+
+/* One header offset per anchor. Fit complete columns and keep their controls
+   in the same viewport, including on short laptop displays. */
+@media (min-width: 761px) {
+  html { scroll-padding-top: 72px; }
+  #work [data-room] { scroll-margin-top: 20px; padding-block: 0; margin-block: 0; }
+  #work [data-room] + [data-room] { margin-top: var(--chapter-space); }
+  #work .medium-nav { margin-bottom: var(--chapter-space); }
+  #work .room-heading { margin-bottom: 12px; padding: 0; border: 0; }
+  #work .room-heading h3 { font-size: clamp(40px, min(5.2vw, 8svh), 80px); margin: 0; }
+  .portfolio-rail {
+    --columns: 3;
+    --rail-gap: clamp(16px, 1.6vw, 26px);
+    --media-height: clamp(240px, min(40vw, 100svh - 290px), 580px);
+  }
+  .portfolio-rail .rail-track { padding-block: 10px 14px; scroll-snap-type: x mandatory; }
+  .portfolio-rail .rail-track.is-dragging { scroll-snap-type: none; }
+  .portfolio-rail .rail-slide {
+    width: calc((100% + var(--rail-gap)) / var(--columns) - var(--rail-gap));
+  }
+  #painting-room .painting-slide .wall-image img,
+  .portfolio-rail .acting-photo-image img {
+    height: var(--media-height);
+    object-fit: contain;
+  }
+  .acting-unified .acting-photo-image, .acting-unified .acting-photo-image img { background: var(--studio-paper); }
+  .portfolio-rail .essay-card > button { height: min(480px, max(300px, 100svh - 290px)); padding: clamp(18px, 2vw, 28px); }
+  .portfolio-rail .essay-card .essay-excerpt { font-size: clamp(16px, 1.35vw, 18px); margin-bottom: 16px; }
+  .artist-invitation { padding-block: 36px var(--chapter-space); }
+
+  /* A wide detail panel has room for both the copy and the post. */
+  #venture-dialog { width: min(1100px, 100% - 48px); height: auto; max-height: calc(100dvh - 48px); }
+  .venture-sheet.brand-social-sheet { max-width: none; }
+  .brand-social-sheet .venture-sheet-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 46%);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(24px, 4vw, 60px);
+    padding: clamp(24px, 3vw, 44px);
+  }
+  .brand-social-sheet .venture-sheet-summary { margin-bottom: 0; word-break: keep-all; }
+  .brand-social-sheet .brand-instagram { grid-area: 1 / 2 / 3; margin-top: 0; }
+  .brand-social-sheet .brand-instagram iframe { height: clamp(360px, 100dvh - 280px, 580px); }
+  .art-dialog[data-kind="painting"] .art-layout { padding-block: 24px; }
+  .art-dialog[data-kind="acting"] .art-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(230px, 25vw, 300px);
+    gap: clamp(20px, 3vw, 48px);
+    padding: 24px clamp(20px, 3vw, 48px);
+  }
+  .art-dialog[data-kind="acting"] #art-visual > video { height: max(210px, 100dvh - 194px); }
+  .art-dialog[data-kind="acting"] .art-pagination { margin-top: 0; }
+  #connect-dialog .connect-body { padding-top: 24px; }
+  #connect-dialog .connection-purpose-field { padding-bottom: 20px; }
+  #connect-dialog .connection-heading { margin-top: 20px; }
+  #connect-dialog:has(#application-review:not([hidden])) :is(.connection-purpose-field, .connection-heading) {
+    display: none;
+  }
+  #connect-dialog:has(#application-review:not([hidden])) #connect-form { margin-top: 0; }
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+  .ventures-intro.section-intro { grid-template-columns: 1fr; gap: 24px; }
+  .section-intro-copy { max-width: 46rem; }
+  .portfolio-rail { --columns: 2; --media-height: clamp(260px, min(54vw, 100svh - 290px), 510px); }
+  .intro-invitation { gap: 24px; }
+  .intro-invitation h2 { font-size: 4.6vw; }
+  .personal-introduction .introduction-story p { font-size: 16px; text-wrap: pretty; }
+}
+
+@media (min-width: 761px) and (max-height: 735px) {
+  .portfolio-rail .essay-card .essay-excerpt { -webkit-line-clamp: 8; }
+}
+@media (min-width: 761px) and (max-height: 670px) {
+  .portfolio-rail .essay-card .essay-excerpt { -webkit-line-clamp: 5; }
+}

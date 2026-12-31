@@ -54,7 +54,9 @@
     }
     const candidates = pool.length > 1 ? pool.filter(work => work.id !== previous) : pool;
     const work = candidates[Math.floor(Math.random() * candidates.length)];
-    const url = work.presentationImage || work.preview || work.image;
+    // Portrait previews are typically only 600px wide. Use the larger local
+    // photograph on desktop, while always keeping the exhibition edit for art.
+    const url = work.presentationImage || (window.innerWidth > 760 && work.image) || work.preview || work.image;
     if (!url || (!initial && work.id === previous)) return;
     const preview = new Image();
     const candidate = {work, url, ready: false};
