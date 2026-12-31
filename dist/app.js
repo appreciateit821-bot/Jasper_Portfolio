@@ -34,12 +34,30 @@
   try { heroPhotos = JSON.parse(document.getElementById('acting-photos-data')?.textContent || '{}'); } catch (_) { /* Keep the reviewed fallback images. */ }
   const heroPools = {...heroPhotos, painting: (window.JASPER_ARTWORKS || []).filter(work => work.kind === 'painting')};
   const pendingHeroImages = new Map();
+  function heroSource(work) {
+    return work.presentationImage || (window.innerWidth > 760 && work.image) || work.preview || work.image;
+  }
+  // Keep the selected work when a narrow window is maximised, even if autoplay is off.
+  function upgradeHero(slide, work) {
+    const url = heroSource(work);
+    if (!url || url === work.preview || slide.dataset.heroSource === url) return;
+    const image = new Image();
+    image.onload = () => {
+      if (slide.dataset.heroImage === work.id && heroSource(work) === url) {
+        slide.src = url;
+        slide.dataset.heroSource = url;
+      }
+    };
+    image.src = url;
+  }
   function applyHeroImage(slide, work, url) {
     slide.src = url;
+    slide.dataset.heroSource = url;
     slide.alt = work.alt || '';
     slide.width = work.width;
     slide.height = work.height;
     slide.dataset.heroImage = work.id;
+    if (window.innerWidth > 760) upgradeHero(slide, work);
     try { sessionStorage.setItem('jasper:cover:' + slide.dataset.heroKind, work.id); } catch (_) { /* Storage is optional. */ }
   }
 
@@ -56,7 +74,7 @@
     const work = candidates[Math.floor(Math.random() * candidates.length)];
     // Portrait previews are typically only 600px wide. Use the larger local
     // photograph on desktop, while always keeping the exhibition edit for art.
-    const url = work.presentationImage || (window.innerWidth > 760 && work.image) || work.preview || work.image;
+    const url = heroSource(work);
     if (!url || (!initial && work.id === previous)) return;
     const preview = new Image();
     const candidate = {work, url, ready: false};
@@ -74,6 +92,17 @@
   }
 
   heroSlides.forEach(slide => prepareHeroImage(slide, true));
+  let desktopCover = window.innerWidth > 760;
+  window.addEventListener('resize', () => {
+    const wide = window.innerWidth > 760;
+    if (wide === desktopCover) return;
+    desktopCover = wide;
+    if (!wide) return;
+    for (const slide of heroSlides) {
+      const current = heroPools[slide.dataset.heroKind]?.find(item => item.id === slide.dataset.heroImage);
+      if (current) upgradeHero(slide, current);
+    }
+  });
   let heroTimer;
   let heroIndex = 0;
   let heroVisible = true;
@@ -250,6 +279,8 @@
     });
     track.addEventListener('scroll',schedule,{passive:true});
     track.addEventListener('focusin',event=>{
+      // Moving a partially visible card between pointerdown and click loses the click.
+      if (drag || event.target.matches?.(':focus-visible') === false) return;
       const slide=event.target.closest('.rail-slide');if(!slide)return;
       const box=slide.getBoundingClientRect(),view=track.getBoundingClientRect();
       if(box.left<view.left || box.right>view.right)scrollToSlide(slides.indexOf(slide));
@@ -653,7 +684,6 @@
   let sourceContext = 'direct';
   let submitting = false;
   let connectOpener = null;
-  const applicationButton = form.querySelector('[type="submit"]');
   const fields = document.getElementById('application-fields');
   const review = document.getElementById('application-review');
   const reviewDetails = document.getElementById('application-review-details');
@@ -671,7 +701,8 @@
   editButton.addEventListener('click', () => {
     closeReview();
     feedback.hidden = true;
-    applicationButton.focus();
+    connectDialog.scrollTop = 0;
+    document.getElementById('connect-title').focus({preventScroll: true});
   });
   const localFile = !['http:', 'https:'].includes(location.protocol);
   if (localFile) {
@@ -1083,10 +1114,13 @@
       else chapter.link.removeAttribute('aria-current');
     });
     if (!motionPaused) {
-      openingFrame.style.setProperty('--frame-inset', `${progress * Math.min(64, viewportWidth * .045)}px`);
+      openingFrame.style.setProperty('--frame-inset', `${progress * Math.min(64, viewportWidth * .045, viewportHeight * .085)}px`);
       openingFrame.style.setProperty('--image-scale', String(1.12 - progress * .12));
       openingFrame.style.setProperty('--name-y', `${-progress * 45}px`);
       track?.style.setProperty('--track-x', `${-30 - stripProgress * (viewportWidth > 760 ? 260 : 110)}px`);
+    } else {
+      openingFrame.style.removeProperty('--frame-inset');
+      openingFrame.style.removeProperty('--name-y');
     }
     positions.forEach(({ element, y }) => {
       element.style.setProperty('--parallax-y', `${y}px`);

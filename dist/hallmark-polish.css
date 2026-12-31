@@ -729,15 +729,18 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
   .site-header.page-width { height: 72px; padding-inline: var(--page-edge); }
   .site-header .chapter-nav { gap: clamp(24px, 3vw, 52px); font-size: 16px; }
   .site-header .chapter-nav a { font-weight: 700; }
+}
+@media (min-width: 761px), (min-width: 480px) and (min-aspect-ratio: 1/1) {
   .opening { height: 126svh; min-height: 0; }
-  .opening-sticky { min-height: 0; }
+  .opening-sticky { position: sticky; top: 0; min-height: 0; }
   .opening-name { bottom: calc(116px + var(--frame-inset, 0px)); }
   .hero-selector {
     right: calc(var(--page-edge) + var(--frame-inset, 0px));
     bottom: calc(clamp(18px, 5svh, 56px) + var(--frame-inset, 0px));
   }
   .opening-name .name-mask { padding-bottom: .16em; margin-bottom: -.16em; }
-
+}
+@media (min-width: 761px) {
   .personal-introduction .introduction {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     gap: clamp(28px, 5vw, 80px);
@@ -787,7 +790,7 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 
 /* The stills are vertical. On wide monitors give the photograph its own
    frame so that the wordmark never sits across a face or a painting. */
-@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 480px) and (min-aspect-ratio: 1/1) {
   .site-header .chapter-nav { margin-left: 0; }
   .opening-frame {
     --cover-pad: calc(5svh + var(--frame-inset, 0px));
@@ -859,7 +862,14 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
   .brand-social-sheet .venture-sheet-summary { margin-bottom: 0; word-break: keep-all; }
   .brand-social-sheet .brand-instagram { grid-area: 1 / 2 / 3; margin-top: 0; }
   .brand-social-sheet .brand-instagram iframe { height: clamp(360px, 100dvh - 280px, 580px); }
-  .art-dialog[data-kind="painting"] .art-layout { padding-block: 24px; }
+  .art-dialog[data-kind="painting"] .art-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(240px, 27vw, 300px);
+    padding-block: 24px;
+  }
+  .art-dialog[data-kind="painting"] .art-layout #art-visual {
+    height: calc(100dvh - 200px);
+    min-height: 0;
+  }
   .art-dialog[data-kind="acting"] .art-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(230px, 25vw, 300px);
@@ -891,4 +901,94 @@ button:not(:disabled):active{filter:none}button:disabled{cursor:not-allowed;back
 }
 @media (min-width: 761px) and (max-height: 670px) {
   .portfolio-rail .essay-card .essay-excerpt { -webkit-line-clamp: 5; }
+}
+
+/* Keep a split window, a portrait monitor and a short landscape window usable. */
+@media (min-width: 761px) and (aspect-ratio < 1/1) {
+  .opening-frame { background: #101010; }
+  .opening .editorial-slide {
+    inset: calc(84px + var(--frame-inset, 0px)) 0 auto;
+    width: 100%;
+    height: calc(100% - 184px - max(5svh, 40px) - min(21vw, 310px) - 2 * var(--frame-inset, 0px));
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+  .opening-shade { display: none; }
+  .opening-name {
+    font-size: min(19vw, 280px);
+    bottom: calc(80px + clamp(40px, 5svh, 56px) + var(--frame-inset, 0px));
+    transform: none;
+  }
+}
+@media (min-width: 480px) and (max-width: 760px) and (min-aspect-ratio: 1/1) {
+  :root { --page-edge: var(--studio-gutter, 20px); }
+  .opening-frame { --cover-pad: max(68px, 5svh + var(--frame-inset, 0px)); }
+  .opening .editorial-slide { height: calc(100% - var(--cover-pad) - 10px - var(--frame-inset, 0px)); }
+  .opening-name { flex-wrap: nowrap; }
+  .portfolio-rail .rail-slide { width: calc(50% - 8px); }
+}
+
+/* Keep the navigation, image and arrows together on zoomed laptop windows. */
+@media (min-width: 761px) and (max-height: 600px),
+       (min-width: 480px) and (max-width: 760px) and (min-aspect-ratio: 1/1) {
+  html { scroll-padding-top: 56px; }
+  .site-header.page-width, .site-header.is-past-opening { height: 56px; }
+  .opening-name { font-size: min(14vw, 19svh); }
+  #work [data-room] { scroll-margin-top: 8px; padding-block: 0; margin-block: 0; }
+  #work [data-room] + [data-room] { margin-top: 48px; }
+  #work .room-heading { margin: 0 0 4px; border: 0; padding: 0; align-items: baseline; }
+  #work .room-heading h3 { margin: 0; font-size: clamp(28px, 7.5svh, 40px); line-height: 1.15; }
+  .portfolio-rail {
+    --media-height: clamp(132px, 100svh - 208px, 390px);
+    --rail-gap: 16px;
+  }
+  .portfolio-rail .rail-track { padding-block: 6px 8px; }
+  .portfolio-rail .rail-footer { min-height: 50px; padding-top: 4px; }
+  .rail-controls button { width: 44px; height: 44px; }
+  #painting-room .painting-slide .wall-image img,
+  .portfolio-rail .acting-photo-image img,
+  .portfolio-rail .essay-card > button { height: var(--media-height); max-height: none; }
+  .portfolio-rail .essay-card > button { padding: clamp(10px, 3svh, 16px); }
+  .portfolio-rail .essay-card .essay-excerpt {
+    -webkit-line-clamp: 7;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .portfolio-rail .essay-read { flex-shrink: 0; padding-top: 6px; line-height: 1.25; }
+  .art-dialog .dialog-head, #venture-dialog .dialog-head, #connect-dialog .dialog-head {
+    min-height: 56px;
+    padding-block: 4px;
+  }
+  .art-dialog:is([data-kind="painting"],[data-kind="acting"]) .art-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) clamp(220px, 29vw, 300px);
+    padding: 10px 20px;
+    gap: 20px;
+  }
+  .art-dialog[data-kind="painting"] .art-layout #art-visual {
+    min-height: 0;
+    padding: 6px;
+    height: max(136px, 100dvh - 148px);
+  }
+  .art-dialog[data-kind="acting"] #art-visual > video { height: max(136px, 100dvh - 144px); }
+  .art-dialog:is([data-kind="painting"],[data-kind="acting"]) .art-copy { position: static; margin-top: 4px; }
+  .art-dialog[data-kind="painting"] #art-title { font-size: 22px; margin: 0; }
+  .art-dialog .art-pagination, .art-dialog .art-collaborate { margin-top: 10px; }
+  .art-dialog .art-pagination { padding-top: 8px; gap: 6px; }
+  .art-dialog .art-pagination button { padding-inline: 4px; font-size: 14px; }
+  #venture-dialog { max-height: calc(100dvh - 20px); }
+  .brand-social-sheet .venture-sheet-copy { padding: 18px 24px; }
+  .brand-social-sheet .brand-instagram iframe { height: max(240px, 100dvh - 184px); }
+}
+@media (min-width: 480px) and (max-height: 500px) {
+  .portfolio-rail { --media-height: max(132px, 100svh - 190px); }
+  .portfolio-rail .essay-card .essay-excerpt { -webkit-line-clamp: 5; }
+}
+@media (min-width: 480px) and (max-height: 410px) {
+  .portfolio-rail .essay-card .essay-excerpt { -webkit-line-clamp: 3; }
+}
+@media (min-width: 480px) and (max-height: 350px) {
+  .portfolio-rail .essay-card .essay-excerpt { -webkit-line-clamp: 2; }
 }
